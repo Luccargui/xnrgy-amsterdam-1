@@ -74,7 +74,7 @@ function applyFixtures(rows, cache) {
   if (cache) try { localStorage.setItem("xnrgy-fixtures", JSON.stringify(rows)); } catch (e) {}
 }
 try { applyFixtures(JSON.parse(localStorage.getItem("xnrgy-fixtures") || "null")); } catch (e) {}
-var STANDINGS = ["GAASPERPARK 1", "HEALTHCITY HOENDERDAAL 2", "LEISURE WORLD PADEL 1", "NIJKERK 1", "PLAZA PADEL AMERSFOORT 1", "STROKEL 1", "VLTV 3", US];
+var STANDINGS = ["GAASPERPARK 1", "HEALTHCITY HOENDERDAAL 2", "LEISURE WORLD PADEL 1", "NIJKERK 1", "PLAZA PADEL AMERSFOORT 1", "VLTV 3", US];  // Strokel 1 se retiró de la competición
 var KNLTB_PLAYERS = [
   { name: "Lucia Carrera Guillén", surname: "Carrera", level: "9 · 9,2966" },
   { name: "Zehra Savas", surname: "Savas", level: "9 · 9,1832" },
@@ -2293,7 +2293,7 @@ function syncEmailLang() {
     state.langSyncing = null;
   }).catch(function () { state.langSyncing = null; });
 }
-var APP_VERSION = "2026-11-26-02";
+var APP_VERSION = "2026-12-12-01";
 function checkVersion() {
   fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
     v = (v || "").trim();
